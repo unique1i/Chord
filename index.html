@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chord: Unifying Gaussian Splat and Point Cloud Pretraining via Semantics and Instance Grouping</title>
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAE/UlEQVR42u2WTYicVRaGn3Pv11VdVd1d3SYxUVeBOI4hiIIyKLpQ8AeXarWCuJCZhQgOsxBndBY17UJlmFH8W4hBUNRFFS5EUFAEI+gmJkJCYggGGRXiJN2mq9L101Xfva+LqkpXVXdrhOz0rD7ud+8973vPz3vgd/utm/2azVJvv/VOaYMd/ftMFwyAKngAmydsuF6tACWo2sh/SvLA+vXzZlvGDRgP7Mdn5op6Za7YW1+Pfdf9izO7HlmcWXuJvpXlftULqIIfMF76b/4Ow90bAtdGaTtgWHKqOFH/Mhv19qWHVJtKFu8BXSVxkTND6IzJjkTie1+/tv3D3otUPNX58IsABs6/eXLqymKBlzLebvEOVlMRIgR5ihNnORn/wHMnH+fz+vU00nxzVZM1Z0GGSSLByCAEfBbT8PiJNy45Qkl+PCQjACol/HyV8N3ThVtmMvbORGKztZYChgAX5G3a1TnQukHlky/GlVB0xWTZBZLucnduqal80xEdQtY7g6AIrJjsz8df2/YxZTkWLK4DoDKOBXT6P9OXJ+gLM6ZbXVJnJAARx6S1+a67k799/yatWGDSNUmVyPXSXkvdrT90lF01G8oBkWLKIUuj83ee2LvlyDCIkeRwoDSNeycnbMR5D2mvsl4+/QT1MEfONQlKsH7NmWHFpLbFbF2QE8NaQN4T/01JnoV/Dfvsx32B+P0zhVtnJt1NtZbCsPOII+8a7G/eyMHm9Uy7GqmS8R5BxnUzk65ZiHJx5B8kGDVJN1w+c/p2WIiDMnUAnxzphcJjD3iHztE9d4HhiHy6chsR/7PdI+eahU3KzRARdFdvpQpAIjBbIFUZ93/TtaspNh4aT6ARC5zoXMmEdYiyzTolCd2st+A11g0lHGgV3O7dJWWOVq0DMjfgeiY3Ny24OA19ykPsvQUacZp6Oosn3bSBCnBE54huHAAGmKVIc8mWH2YHB84xtVY0u7DSsckVsthdc+UGd85SqyMWEz+U8v3PIE/BrTDtlwkkG+tQH17ExYiLNt6OBUiJsOV2fvvy4IAz0KAKMPsym5iAkSwOeAquwc7McbqawG0idmaQKukE+bDBvwiWddhXX79oqz19sFGRkOzNKGxchKxP4Kapj8YLZJ21Y76xSX70iknhXQCO9ny4gdSqjNvROvtBvaX9xUnzgnQtToFGnOJPhX1clfuClTDdT8ZR9t2YdFvKN5xFN0rAUmAGOJCcXXwfZANNOLexehSzBaI5/aUT1M54kmEQwvAEHt76NDnXpKNJPGHtPQS1UFySRuNjEKSYRZZ6s78fre7pUMZGOiHAfJVQKeF3PNY41OjYfOJpTWUtEaQSwRFjI+Z1RfawntjxaBQK9VgMniAgPZPOnmor1zSLhpBBQKTCpgDvCA8d27vtAKWK31CMxuX426dy101l/cu5CbtOgvaQHM8mdb4JV/PCqX9ycOVqVjqZZlu5M54omQkpActiOOCgOfvH8Ve37f9FOR4HUQb312cL9xC5L8quiYFtmJAlS3NJ/VAnZN/64+HlWn7i7N1G3COsCDLDlpEdi9h7l504/O6+fTen5z2QDMuzLayVo54nezrkL7KubOvFrR/tQdcertZdjxzPhubMLEBMW7X/vb6zPTKSDT37+c+FYKrgBwPoupmxUvKU5Dec+cpyPcWTXZDequH+2BtJtW4k1/Ct5z+a/26/bfsJCId7mAQ3UTgAAAAASUVORK5CYII=">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<main>
+
+<header class="top">
+  <h1><b>Chord</b>: Unifying Gaussian Splat and Point Cloud Pretraining via Semantics and Instance Grouping</h1>
+  <p class="byline"><span><a href="https://unique1i.github.io/" target="_blank" rel="noopener">Yue Li</a><sup>1</sup></span> <span><a href="https://eveneveno.github.io/lnxu/" target="_blank" rel="noopener">Linning Xu</a><sup>2</sup></span> <span><a href="https://oswaldm.github.io/" target="_blank" rel="noopener">Martin R. Oswald</a><sup>3</sup></span> <span><a href="https://staff.fnwi.uva.nl/th.gevers/" target="_blank" rel="noopener">Theo Gevers</a><sup>1</sup></span></p>
+  <p class="affil"><span><sup>1</sup>University of Amsterdam</span> <span><sup>2</sup>The Chinese University of Hong Kong</span> <span><sup>3</sup>Universität St. Gallen</span></p>
+</header>
+
+<section class="reel" id="teaser" aria-label="Overview: instance segmentation and text queries on different kinds of 3D data">
+  <figure>
+    <div class="stage band" id="reel-stage" role="tabpanel">
+      <video id="reel-video" muted loop playsinline preload="auto" poster="assets/video/overview.jpg" src="assets/video/overview.webm" aria-label="Film without sound: rooms, a driving scene, a forest and a generated scene, each shown as given and then with its predicted instance masks; three rooms also show what the model returns for two typed text queries"></video>
+      <div class="inset">
+        <span class="tag duo" hidden><span class="state" id="reel-tag"></span><span class="sep" aria-hidden="true"></span><span class="source" id="reel-source"></span></span>
+      </div>
+      <div class="loading" id="reel-load"><span class="spinner"></span></div>
+    </div>
+    <div class="reel-bar">
+      <button type="button" class="iconbtn" id="reel-play" aria-label="Play the overview" aria-pressed="false">
+        <svg class="i-play" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4.5l9 5.5-9 5.5z"/></svg>
+        <svg class="i-pause" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4.5h3v11H6zM11 4.5h3v11h-3z"/></svg>
+      </button>
+      <div class="clips" id="reel-clips" role="tablist" aria-label="Parts of the overview"></div>
+    </div>
+    <figcaption id="reel-caption"></figcaption>
+  </figure>
+</section>
+
+<section class="text" id="abstract" aria-labelledby="abstract-h">
+  <h2 id="abstract-h">Abstract</h2>
+  <p>We introduce Chord, a joint pretraining framework that learns semantic features from image foundation models together with explicit 3D instance grouping across Gaussian splats and point clouds.
+    The encoder combines a common attribute stream with a Gaussian-specific stream and learns from heterogeneous real and synthetic data using the supervision available from each source.
+    Inference is feed-forward on either representation alone.
+    With joint pretraining, the instance head leads seven of eight promptable point-cloud segmentation tasks, and the language head leads all four open-vocabulary segmentation benchmarks.
+    Ablations show that the joint model achieves language and instance performance comparable to models trained with either objective alone.
+    Beyond the pretrained heads, the encoder’s features improve downstream instance and functional-part segmentation and 3D vision-language understanding.</p>
+</section>
+
+<section class="wide" id="method" aria-labelledby="method-h">
+  <h2 id="method-h">Method</h2>
+  <div class="walk" id="walk">
+    <div class="walk-top">
+      <button type="button" class="iconbtn" id="walk-play" aria-label="Play the walkthrough" aria-pressed="false">
+        <svg class="i-play" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4.5l9 5.5-9 5.5z"/></svg>
+        <svg class="i-pause" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4.5h3v11H6zM11 4.5h3v11h-3z"/></svg>
+      </button>
+      <div class="steps" id="walk-steps" role="tablist" aria-label="Method steps"></div>
+      <div class="seg plain" role="group" aria-label="Input" id="walk-format">
+        <button type="button" data-v="gs" class="on"><i class="dot gs"></i>Gaussian splats</button>
+        <button type="button" data-v="pc"><i class="dot pc"></i>Point cloud</button>
+      </div>
+    </div>
+    <div class="walk-body" id="walk-body" role="tabpanel">
+      <div class="walk-canvas" id="walk-canvas">
+        <svg id="walk-svg" viewBox="0 0 1060 560" role="img" aria-labelledby="walk-svg-title"><title id="walk-svg-title">Chord pipeline: input scene, common encoder and Gaussian stream, readouts, three heads</title></svg>
+        <div class="gl" id="walk-gl" aria-hidden="true"></div>
+        <div class="seedmark" id="walk-seed" hidden></div>
+        <div class="loading" id="walk-load"><span class="spinner"></span></div>
+      </div>
+      <div class="walk-caption" id="walk-caption" aria-live="polite"></div>
+    </div>
+  </div>
+  <p class="body">SigLIP&nbsp;2 and DINOv3 supervise the language and visual features on Gaussian splats, and their supervision transfers to paired point clouds through semantic-class and instance groups.
+    Instance annotations supervise masks in both representations.
+    All objectives update the shared encoder, and inference uses either representation alone, without a source identity.</p>
+</section>
+
+<section class="wide" id="results" aria-labelledby="results-h">
+  <h2 id="results-h">Promptable 3D instance segmentation</h2>
+  <p class="lead">The <b class="h-inst">instance head</b> segments scenes that were not used for training, from validation and test splits, unseen datasets and a world model. A point prompt returns one object, and Segment all runs the automatic segmentation.</p>
+  <figure>
+    <div class="chips" id="play-chips" role="tablist" aria-label="Scenes"></div>
+    <div class="stage" id="play-stage" role="tabpanel">
+      <div class="gl" id="play-gl"></div>
+      <span class="tag" id="play-tag"></span>
+      <div class="seg corner" role="group" aria-label="What to show" id="play-layers">
+        <button type="button" data-v="rgb" class="on">Input</button>
+        <button type="button" data-v="auto">Segment all</button>
+      </div>
+      <p class="hint"><span class="mouse">Hover to prompt<span class="rest"> · click to keep · drag to rotate<span class="more"> · Ctrl/⌘ + scroll to zoom</span></span></span><span class="touch">Tap to prompt<span class="rest"> · drag to rotate · pinch to zoom</span></span></p>
+      <div class="tip" id="play-tip" hidden></div>
+      <div class="seedmark" id="play-seed" hidden></div>
+      <div class="loading" id="play-load"><span class="spinner"></span></div>
+    </div>
+    <figcaption id="play-caption"></figcaption>
+  </figure>
+  <div class="tables head" id="head-inst"></div>
+  <figure class="versus">
+    <div class="chips" id="duel-chips" role="tablist" aria-label="Scenes of the comparison"></div>
+    <div class="ask">
+      <span class="ask-label" id="duel-ask"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 5v14"/></svg>Compare with</span>
+      <div class="seg plain" role="group" aria-labelledby="duel-ask" id="duel-models"></div>
+    </div>
+    <div class="stage split" role="tabpanel" id="duel-stage">
+      <div class="gl" id="duel-gl"></div>
+      <div class="handle" id="duel-handle" role="slider" tabindex="0" aria-label="Divider between the view on the left and the masks of Chord" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7l-4 5 4 5M15 7l4 5-4 5"/></svg></span></div>
+      <span class="tag" id="duel-tag-l"></span>
+      <span class="tag right" id="duel-tag-r"></span>
+      <span class="tag low"><i class="dot wrong"></i>Segmentation errors</span>
+      <div class="loading" id="duel-load"><span class="spinner"></span></div>
+    </div>
+    <figcaption id="duel-caption"></figcaption>
+  </figure>
+  <div class="tables" id="tables-inst"></div>
+</section>
+
+<section class="wide" id="features" aria-labelledby="features-h">
+  <h2 id="features-h">Language and visual features</h2>
+  <p class="lead">The <b class="h-lang">language</b> and <b class="h-vis">visual</b> heads predict SigLIP&nbsp;2 and DINOv3 features for every Gaussian or point, drawn here as three principal components.</p>
+  <figure>
+    <div class="stage split" id="feat-stage">
+      <div class="gl" id="feat-gl"></div>
+      <div class="handle" id="feat-handle" role="slider" tabindex="0" aria-label="Divider between the input and the predicted features" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7l-4 5 4 5M15 7l4 5-4 5"/></svg></span></div>
+      <span class="tag" id="feat-tag-l"></span>
+      <span class="tag right" id="feat-tag-r"></span>
+      <div class="seg corner" role="group" aria-label="Which features to show" id="feat-layers">
+        <button type="button" data-v="lang" class="on" aria-label="Language features"><span class="long">Language features</span><span class="short">Language</span></button>
+        <button type="button" data-v="vis" aria-label="Visual features"><span class="long">Visual features</span><span class="short">Visual</span></button>
+      </div>
+      <div class="loading" id="feat-load"><span class="spinner"></span></div>
+    </div>
+    <figcaption id="feat-caption"></figcaption>
+  </figure>
+  <div class="tables head" id="head-lang"></div>
+  <figure class="versus">
+    <div class="chips" id="ov-chips" role="tablist" aria-label="Scenes of the comparison"></div>
+    <div class="ask">
+      <span class="ask-label" id="ov-ask"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Text query</span>
+      <div class="seg plain" role="group" aria-labelledby="ov-ask" id="ov-queries"></div>
+    </div>
+    <div class="stage pair" role="tabpanel" id="ov-stage">
+      <div class="gl" id="ov-gl"></div>
+      <span class="tag" id="ov-tag-l"></span>
+      <span class="tag right" id="ov-tag-r"></span>
+      <span class="tag low"><i class="dot found"></i>Query results</span>
+      <div class="loading" id="ov-load"><span class="spinner"></span></div>
+    </div>
+    <figcaption id="ov-caption"></figcaption>
+  </figure>
+  <div class="tables" id="tables-lang"></div>
+</section>
+
+<section class="wide" id="compare" aria-labelledby="compare-h">
+  <h2 id="compare-h">Inference on both representations</h2>
+  <p class="lead">The same pretrained Chord model works on both representations. Given the same room as <b class="h-gs">Gaussian splats</b> (left) or as a <b class="h-pc">point cloud</b> (right), it predicts consistent masks and features.</p>
+  <figure>
+    <div class="stage split" id="split-stage">
+      <div class="gl" id="split-gl"></div>
+      <div class="handle" id="split-handle" role="slider" tabindex="0" aria-label="Divider between the Gaussian splat side and the point cloud side" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7l-4 5 4 5M15 7l4 5-4 5"/></svg></span></div>
+      <span class="tag" id="split-tag-l"></span>
+      <span class="tag right" id="split-tag-r"></span>
+      <div class="seg corner" role="group" aria-label="What to show" id="split-layers">
+        <button type="button" data-v="rgb" class="on">Input</button>
+        <button type="button" data-v="auto" aria-label="Instance masks"><span class="long">Instance masks</span><span class="short">Masks</span></button>
+        <button type="button" data-v="lang" aria-label="Language features"><span class="long">Language features</span><span class="short">Language</span></button>
+        <button type="button" data-v="vis" aria-label="Visual features"><span class="long">Visual features</span><span class="short">Visual</span></button>
+      </div>
+      <div class="loading" id="split-load"><span class="spinner"></span></div>
+    </div>
+    <figcaption id="split-caption"></figcaption>
+  </figure>
+</section>
+
+<section class="wide" id="transfer" aria-labelledby="transfer-h">
+  <h2 id="transfer-h">Encoder transfer</h2>
+  <p class="lead">Beyond the pretrained heads, the encoder’s features improve downstream instance segmentation and functional-part segmentation.</p>
+  <div class="tables" id="tables-transfer"></div>
+  <div class="bench">
+    <p>Pretrained Chord encoder also performs competitively on public test benchmarks.</p>
+    <ul aria-label="Public benchmarks">
+      <li><a href="https://kaldir.vc.in.tum.de/scannet_benchmark/semantic_instance_3d" target="_blank" rel="noopener">ScanNet<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4"/></svg></a></li>
+      <li><a href="https://kaldir.vc.in.tum.de/scannet_benchmark/scannet200_semantic_instance_3d" target="_blank" rel="noopener">ScanNet200<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4"/></svg></a></li>
+      <li><a href="https://scannetpp.mlsg.cit.tum.de/scannetpp/benchmark/insseg" target="_blank" rel="noopener">ScanNet++<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4"/></svg></a></li>
+      <li><a href="https://scenefun3d.github.io/benchmark" target="_blank" rel="noopener">SceneFun3D<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4"/></svg></a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="wide" id="data" aria-labelledby="data-h">
+  <h2 id="data-h">Heterogeneous training data</h2>
+  <p class="lead">Chord learns jointly from 17 real and synthetic sources that differ in content, in 3D representation and in the supervision they offer. Together they hold 43,024 scenes, with 0.55 million instance annotations on Gaussian splats and 2.16 million on point clouds. Each source contributes the objectives its data supports.</p>
+  <figure>
+    <div class="gallery" id="data-gallery"></div>
+    <figcaption id="data-caption"></figcaption>
+  </figure>
+  <div class="tables" id="tables-data"></div>
+</section>
+
+<section class="text" id="bibtex" aria-labelledby="bibtex-h">
+  <h2 id="bibtex-h">BibTeX</h2>
+  <pre class="bib">@misc{li2026chord,
+  title  = {Chord: Unifying Gaussian Splat and Point Cloud Pretraining
+            via Semantics and Instance Grouping},
+  author = {Li, Yue and Xu, Linning and Oswald, Martin R. and Gevers, Theo},
+  year   = {2026}
+}</pre>
+</section>
+
+</main>
+<noscript><p class="fine noscript">The interactive figures on this page need JavaScript and WebGL2.</p></noscript>
+<script src="assets/js/chord-core.js"></script>
+<script src="assets/js/chord-viewer.js"></script>
+<script src="assets/js/chord-scene.js"></script>
+<script src="data/catalog.js"></script>
+<script src="data/film.js"></script>
+<script src="assets/js/chord-data.js"></script>
+<script src="assets/js/chord-page.js"></script>
+</body>
+</html>
